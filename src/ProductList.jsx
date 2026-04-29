@@ -1,16 +1,17 @@
 import ProductCard from './ProductCard';
 
-function ProductList({ inventory, children}) {
+function ProductList({ inventory, children, handleAddItemToCart }) {
   return (
    <ul>
-          {children}{' '}
-
+    {children}{' '}
       {inventory.map((item) => {
         return (
           <ProductCard
             key={item.id}
             baseName={item.baseName}
             baseDescription={item.baseDescription}
+            id={item.id}
+            handleAddItemToCart={handleAddItemToCart}
           />
         );
       })}

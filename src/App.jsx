@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {useEffect} from 'react';
 import './App.css';
 import inventoryData from './assets/inventory.json';
 import Header from './Header';
@@ -6,9 +7,30 @@ import ProductList from './ProductList';
 import ProductCard from './ProductCard';
 
 function App() {
-  const [inventory, setInventory] = useState(inventoryData.inventory);
+  const [inventory, setInventory] = useState([]);  
+  useEffect (() => {
+    setInventory([...inventoryData.inventory]);
+  }, []);
+  const[cart, setCart] = useState([]);
 
-    function promoteItem() {
+  function handleAddItemToCart(id) {
+    const target = inventory.find((item) => item.id === id);
+    if (!target){
+      console.error('Cart error: item not found');
+    return;
+  }
+
+     const cartItem = {...target, cartItem:Date.now()
+
+     };
+
+     console.log(cartItem);
+     setCart([...cart, cartItem]);
+  } 
+
+
+
+  function promoteItem() {
     return (
       <ProductCard
         baseName="Limited Edition Tee!"
@@ -16,10 +38,24 @@ function App() {
       />
     );
   }
+
+ function addItemToCart(item) {
+  setCart([...cart, item]);
+ } 
+ function removeItemFromCart(id) {
+  const updatedCart = cart.filter((item) => item.id !== id);
+  setCart([...updatedCart]);
+ }
+
   return (
     <main>
    <Header />
-   <ProductList inventory={inventory}>{promoteItem()}</ProductList> 
+   <ProductList inventory={inventory}
+    handleAddItemToCart={handleAddItemToCart}
+   >
+     
+    {promoteItem()}</ProductList> 
+
    </main>
   );
 }
