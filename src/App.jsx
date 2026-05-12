@@ -5,29 +5,44 @@ import inventoryData from './assets/inventory.json';
 import Header from './Header';
 import ProductList from './ProductList';
 import ProductCard from './ProductCard';
+import Cart from './Cart';
 
 function App() {
-  const [inventory, setInventory] = useState([]);  
-  useEffect (() => {
+  const [inventory, setInventory] = useState([]);
+const year = new Date().getFullYear();
+
+useEffect (() => {
     setInventory([...inventoryData.inventory]);
   }, []);
   const[cart, setCart] = useState([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   function handleAddItemToCart(id) {
-    const target = inventory.find((item) => item.id === id);
-    if (!target){
-      console.error('Cart error: item not found');
+  const inventoryItem = inventory.find((item) => item.id === id);
+
+  if (!inventoryItem) {
+    console.error('cart error: item not found');
     return;
   }
 
-     const cartItem = {...target, cartItem:Date.now()
+  const itemToUpdate = cart.find((item) => item.id === id);
 
-     };
+  let updatedCartItem;
 
-     console.log(cartItem);
-     setCart([...cart, cartItem]);
-  } 
+  if (itemToUpdate) {
+    updatedCartItem = {
+      ...itemToUpdate,
+      itemCount: itemToUpdate.itemCount + 1,
+    };
+  } else {
+    updatedCartItem = { ...inventoryItem, itemCount: 1 };
+  }
 
+  setCart([
+    ...cart.filter((item) => item.id !== id),
+    updatedCartItem
+  ]);
+}
 
 
   function promoteItem() {
@@ -46,18 +61,41 @@ function App() {
   const updatedCart = cart.filter((item) => item.id !== id);
   setCart([...updatedCart]);
  }
+function handleOpenCart() {
+  if (!isCartOpen) {
+    setIsCartOpen(true);
+  }
+}
 
-  return (
+function handleCloseCart() {
+  if (isCartOpen) {
+    setIsCartOpen(false);
+  }
+}
+
+return (
+  <>
+    <Header cart={cart} handleOpenCart={handleOpenCart} />
     <main>
-   <Header />
-   <ProductList inventory={inventory}
-    handleAddItemToCart={handleAddItemToCart}
-   >
-     
-    {promoteItem()}</ProductList> 
-
-   </main>
+      <ProductList
+        inventory={inventory}
+        handleAddItemToCart={handleAddItemToCart}></ProductList>
+      {/*`isCartOpen has to be true for the cart to be rendered*/}
+      {isCartOpen && (
+    <Cart
+      cart={cart}
+      setCart={setCart} 
+      handleCloseCart={handleCloseCart}
+    /> )}
+    </main>
+    <footer>
+      <p>
+        Made with ❤️ | &copy; {year}{' '}
+        <a href="https://codethedream.org/">CTD </a>
+      </p>
+    </footer>
+  </>
   );
 }
 
-export default App
+export default App;
