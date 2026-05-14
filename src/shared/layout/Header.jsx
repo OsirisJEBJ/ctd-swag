@@ -1,5 +1,6 @@
-import ctdLogo from './assets/hero.png';
-import shoppingCart from './assets/carrito-de-compras.png';
+
+import ctdLogo from '../../assets/icons/mono-blue-logo.svg';
+import shoppingCart from '../../assets/icons/shoppingCart.svg';
 
 function Header({ cart, handleOpenCart }) {
    function getItemCount() {

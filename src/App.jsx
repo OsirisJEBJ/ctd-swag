@@ -2,14 +2,14 @@ import {useState} from 'react';
 import {useEffect} from 'react';
 import './App.css';
 import inventoryData from './assets/inventory.json';
-import Header from './Header';
-import ProductList from './ProductList';
-import ProductCard from './ProductCard';
-import Cart from './Cart';
+import Header from './shared/layout/Header'
+import Footer from './shared/layout/Footer';
+import ProductList from './features/ProductList/ProductList';
+import ProductCard from './features/ProductList/ProductCard';
+import Cart from './features/Cart/Cart';
 
 function App() {
   const [inventory, setInventory] = useState([]);
-const year = new Date().getFullYear();
 
 useEffect (() => {
     setInventory([...inventoryData.inventory]);
@@ -88,12 +88,7 @@ return (
       handleCloseCart={handleCloseCart}
     /> )}
     </main>
-    <footer>
-      <p>
-        Made with ❤️ | &copy; {year}{' '}
-        <a href="https://codethedream.org/">CTD </a>
-      </p>
-    </footer>
+    <Footer />
   </>
   );
 }

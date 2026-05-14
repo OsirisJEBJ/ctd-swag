@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import placeholder from './assets/carrito-de-compras.png';
-
+import CartItem from './CartItem';
 function Cart({ cart, handleCloseCart, setCart }) {
   const [workingCart, setWorkingCart] = useState(cart);
   const [isFormDirty, setIsFormDirty] = useState(false);
@@ -76,27 +75,11 @@ function Cart({ cart, handleCloseCart, setCart }) {
     <ul className="cartList">
       {workingCart.map((item) => {
         return (
-          <li className="cartListItem" key={item.id}>
-            <img src={placeholder} alt="" />
-            <h2>{item.baseName}</h2>
-            {item.variantName !== 'Default' ? <p>{item.variantName}</p> : null}
-            <div className="cartListItemSubtotal">
-                   <label>
-                        Count:
-                        <input
-                          type="number"
-                          value={item.itemCount}
-                          onChange={(event) =>
-                            handleUpdateField({ event, id: item.id })
-                          }
-                        />
-                      </label>
-                      <p>
-                        Subtotal: $
-                        {(item.price * item.itemCount).toFixed(2) || 0}
-                      </p>
-            </div>
-          </li>
+          <CartItem
+        key={item.id}
+        item={item}
+        onHandleItemUpdate={handleUpdateField}
+      />
         );
       })}
     </ul>

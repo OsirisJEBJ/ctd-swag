@@ -1,6 +1,9 @@
 import { useState } from "react";
-import ProductCardVariants from "./ProductCardVariants";
-function ProductCard({ product, handleAddItemToCart, placeholder }) {
+import ProductCardVariants from "../../ProductCardVariants";
+import placeholder from '../../assets/placeholder.png';
+
+
+function ProductCard({ product, handleAddItemToCart}) {
   const [areVariantsShown, setAreVariantsShown] = useState(false);
    if (!product) return null;
   return (
