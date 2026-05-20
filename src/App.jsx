@@ -10,10 +10,25 @@ import Cart from './features/Cart/Cart';
 
 function App() {
   const [inventory, setInventory] = useState([]);
+  const baseUrl = import.meta.env.VITE_API_BASE_URL;
 
-useEffect (() => {
-    setInventory([...inventoryData.inventory]);
-  }, []);
+
+useEffect(() => {
+  (async () => {
+    try {
+      const resp = await fetch(`${baseUrl}/products`);
+      if (!resp.ok) {
+        throw new Error(resp.status);
+      }
+      const products = await resp.json();
+      console.log(products);
+      setInventory([...products]);
+    } catch (error) {
+      console.error(error);
+    }
+  })();
+}, []);
+
   const[cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
