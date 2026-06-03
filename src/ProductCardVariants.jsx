@@ -8,7 +8,7 @@ function ProductCardVariants({ variants, handleAddItemToCart, closeVariants }) {
             <li key={variant.id} className="productVariant">
               <div className="variantPreview">
                 <img
-                  src={`/public/product-images/${variant.image}`}
+                  src={`${variant.image}`}
                   alt={variant.variantDescription}
                 />
                 <p>${variant.price}</p>

@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import CartItem from './CartItem';
-function Cart({ cart, handleCloseCart, setCart }) {
+function Cart({ cart, handleCloseCart, handleSyncCart, isCartSyncing }) {
   const [workingCart, setWorkingCart] = useState(cart);
   const [isFormDirty, setIsFormDirty] = useState(false);
  
@@ -14,7 +14,8 @@ function Cart({ cart, handleCloseCart, setCart }) {
   
   }
    function handleConfirm() {
-    setCart(workingCart);
+    handleSyncCart(workingCart);
+    setIsFormDirty(false);
     handleCloseCart();
   }
   function handleCancel(e) {
@@ -59,6 +60,12 @@ function Cart({ cart, handleCloseCart, setCart }) {
     </div>
   );
 }
+useEffect(() => {
+  if (isFormDirty || isCartSyncing) return;
+  setWorkingCart(cart);
+}, [cart, isFormDirty, isCartSyncing]);
+
+
 
   return (
     <>
